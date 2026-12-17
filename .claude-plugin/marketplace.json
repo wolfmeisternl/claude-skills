@@ -1,0 +1,12 @@
+{
+  "name": "wolfmeister",
+  "owner": { "name": "Wolfmeister" },
+  "metadata": { "description": "Gedeelde Claude-skills van webbureau Wolfmeister" },
+  "plugins": [
+    {
+      "name": "wolfmeister",
+      "source": "./plugins/wolfmeister",
+      "description": "Rapporten in de huisstijl van Wolfmeister (HTML-artifact en A4-pdf)."
+    }
+  ]
+}

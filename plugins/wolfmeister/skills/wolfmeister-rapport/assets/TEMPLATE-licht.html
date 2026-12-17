@@ -1,0 +1,330 @@
+<title>Rapporttitel · Klantnaam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* HUISSTIJL WOLFMEISTER, lichte variant: zelfde stijl, letters via Google Fonts.
+   Voor artifacts in de chat. Voor een pdf: gebruik TEMPLATE.html (letters ingebed). */
+:root{
+  --navy:#0A1759; --blue:#4D61F4; --lime:#D1F801;
+  --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#F7F7F7; --panel:#F1F2FB;
+  --ink:#161616; --ink-soft:#54565f; --ink-mute:#8a8c98;
+  --line:#E6E7EF; --line-soft:#EFF0F6;
+  --band:#0A1759; --on-band:#EEF0FF; --on-band-soft:#9AA4D8; --on-band-line:#243065;
+  --win:#12854F; --push:#B26C12; --hold:#5C6B86; --alert:#CE3B33;
+  --bar-imp:#0A1759; --bar-clk:#AEB5DC; --bar-track:#EDEEF6;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --navy:#8FA3FF; --blue:#7B8FF8; --lime:#D1F801;
+    --ground:#0A0F22; --surface:#111834; --surface-2:#0F1530; --panel:#141C3C;
+    --ink:#EEF1FB; --ink-soft:#AEB6CE; --ink-mute:#727A96;
+    --line:#20294B; --line-soft:#1A2240;
+    --band:#070B1C; --on-band:#EEF1FF; --on-band-soft:#8B96C6; --on-band-line:#222C55;
+    --win:#37C07F; --push:#E0A63C; --hold:#93A0BC; --alert:#F0655A;
+    --bar-imp:#7B8FF8; --bar-clk:#3E4A7C; --bar-track:#1A2240;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#8FA3FF; --blue:#7B8FF8; --lime:#D1F801;
+  --ground:#0A0F22; --surface:#111834; --surface-2:#0F1530; --panel:#141C3C;
+  --ink:#EEF1FB; --ink-soft:#AEB6CE; --ink-mute:#727A96;
+  --line:#20294B; --line-soft:#1A2240;
+  --band:#070B1C; --on-band:#EEF1FF; --on-band-soft:#8B96C6; --on-band-line:#222C55;
+  --win:#37C07F; --push:#E0A63C; --hold:#93A0BC; --alert:#F0655A;
+  --bar-imp:#7B8FF8; --bar-clk:#3E4A7C; --bar-track:#1A2240;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px; margin:0 auto; padding:0 24px}
+h1,h2,h3{font-family:"Space Grotesk","Figtree",sans-serif; text-wrap:balance; margin:0; letter-spacing:-.02em}
+code,.code{font-family:"Space Grotesk",ui-monospace,monospace; font-size:.9em}
+.mono{font-family:"Space Grotesk",monospace; font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--band); color:var(--on-band); padding:56px 0 42px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--lime)}
+.hero .eyebrow{font-family:"Space Grotesk",monospace; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--lime); margin:0 0 18px; display:flex; align-items:center; gap:10px}
+.hero .eyebrow::before{content:""; width:26px; height:2px; background:var(--lime)}
+.hero h1{font-size:clamp(31px,5.6vw,50px); line-height:1.02; font-weight:700}
+.hero h1 em{font-style:normal; color:var(--lime)}
+.hero .lede{color:var(--on-band-soft); font-size:clamp(16px,2vw,19px); max-width:62ch; margin:18px 0 0; font-weight:400}
+.hero .meta{font-family:"Space Grotesk",monospace; font-size:11px; color:var(--on-band-soft); margin-top:24px; letter-spacing:.02em; line-height:1.6}
+
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--on-band-line); border:1px solid var(--on-band-line); border-radius:16px; overflow:hidden; margin-top:32px}
+.kpi{background:var(--band); padding:18px 18px 16px}
+.kpi .v{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:clamp(23px,3.6vw,31px); line-height:1; font-variant-numeric:tabular-nums}
+.kpi .v.warn{color:var(--lime)}
+.kpi .l{font-size:11.5px; color:var(--on-band-soft); margin-top:9px; line-height:1.35}
+
+/* ---------- Secties ---------- */
+section{padding:48px 0}
+section+section{border-top:1px solid var(--line)}
+.seyebrow{font-family:"Space Grotesk",monospace; font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); display:flex; align-items:center; gap:11px; margin-bottom:15px; font-weight:600}
+.seyebrow::before{content:""; width:8px; height:8px; background:var(--lime); border-radius:2px; display:inline-block}
+h2{font-size:clamp(24px,3.7vw,33px); font-weight:700; line-height:1.08}
+.sintro{color:var(--ink-soft); max-width:66ch; margin:15px 0 0; font-size:16.5px}
+h3{font-size:17px; font-weight:600; letter-spacing:-.01em}
+p{max-width:66ch}
+a{color:var(--blue)}
+
+.lead-card{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:14px; padding:20px 24px; margin-top:24px; max-width:none}
+.lead-card.lime{border-left-color:var(--lime)}
+.lead-card.alert{border-left-color:var(--alert)}
+.lead-card p{margin:0; color:var(--ink-soft); max-width:72ch}
+.lead-card p+p{margin-top:11px}
+.lead-card strong{color:var(--ink); font-weight:600}
+
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:19px 20px}
+.card .num{font-family:"Space Grotesk",monospace; font-size:11px; letter-spacing:.06em; color:var(--blue); font-weight:600; text-transform:uppercase}
+.card h3{margin:9px 0 7px}
+.card p{margin:0; font-size:14.5px; color:var(--ink-soft); max-width:none}
+
+/* ---------- Staafdiagrammen ---------- */
+.charts{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px}
+.chartbox{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px 14px}
+.chartbox .ctitle{font-family:"Space Grotesk",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 14px; padding-bottom:9px; border-bottom:1px solid var(--line-soft)}
+.brow{display:grid; grid-template-columns:8.2rem 1fr; align-items:center; gap:11px; margin-bottom:7px}
+.brow .cat{font-size:12.5px; color:var(--ink-soft); line-height:1.25}
+.track{display:grid; grid-template-columns:1fr 3.6rem; align-items:center; gap:8px; min-width:0}
+.bar{height:13px; border-radius:0 4px 4px 0; min-width:2px; background:var(--bar-imp)}
+.bar.q{background:var(--bar-clk)}
+.val{font-family:"Space Grotesk",monospace; font-variant-numeric:tabular-nums; font-size:11.5px; color:var(--ink-soft); text-align:right}
+.axis{font-family:"Space Grotesk",monospace; font-size:10.5px; color:var(--ink-mute); margin:12px 0 0; padding-top:9px; border-top:1px solid var(--line-soft); text-align:right}
+
+/* ---------- Tabellen ---------- */
+.tablewrap{overflow-x:auto; margin-top:24px; border:1px solid var(--line); border-radius:14px}
+table{border-collapse:collapse; width:100%; font-size:14px}
+thead th{background:var(--panel); text-align:left; font-family:"Space Grotesk",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute); font-weight:600; padding:12px 15px; border-bottom:1px solid var(--line); white-space:nowrap}
+tbody td{padding:11px 15px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{font-family:"Space Grotesk",monospace; font-variant-numeric:tabular-nums; text-align:right; color:var(--ink-soft); white-space:nowrap}
+td.u{min-width:15rem}
+td.u code{display:block; font-size:12.5px; color:var(--ink); word-break:break-word}
+.pos{font-family:"Space Grotesk",monospace; font-size:10.5px; color:var(--ink-mute); white-space:nowrap}
+td.u .pos{display:block; margin:0 0 7px}
+td.u code+.pos{margin-top:1px}
+
+.pill{font-family:"Space Grotesk",monospace; font-size:10.5px; font-weight:600; padding:3px 10px; border-radius:100px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; margin:4px 6px 0 0}
+.pill::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.p-cann{color:var(--alert); background:color-mix(in srgb,var(--alert) 13%,transparent)}
+.p-dup{color:var(--push); background:color-mix(in srgb,var(--push) 16%,transparent)}
+.p-weak{color:var(--push); background:color-mix(in srgb,var(--push) 16%,transparent)}
+.p-ok{color:var(--win); background:color-mix(in srgb,var(--win) 14%,transparent)}
+.p-hold{color:var(--hold); background:color-mix(in srgb,var(--hold) 16%,transparent)}
+.p-done{color:var(--win); background:color-mix(in srgb,var(--win) 14%,transparent)}
+
+footer{padding:32px 0 46px; color:var(--ink-mute); font-size:12px; font-family:"Space Grotesk",monospace; line-height:1.7}
+
+.closing{background:var(--band); color:var(--on-band); padding:54px 0}
+.closing .seyebrow{color:var(--lime)}
+.closing .seyebrow::before{background:var(--lime)}
+.closing h2{color:var(--on-band)}
+.closing p{color:var(--on-band-soft); max-width:68ch; font-size:16.5px; margin:15px 0 0; line-height:1.65}
+.closing p strong{color:var(--on-band); font-weight:600}
+.closing .takeaway{margin-top:24px; padding-top:22px; border-top:1px solid var(--on-band-line); font-family:"Space Grotesk",sans-serif; font-size:clamp(18px,2.5vw,23px); font-weight:600; color:var(--on-band); line-height:1.32; max-width:62ch; letter-spacing:-.01em}
+.closing .takeaway em{font-style:normal; color:var(--lime)}
+
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cards,.cards.two,.charts{grid-template-columns:1fr}
+  .brow{grid-template-columns:1fr; gap:3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+/* === FONTS: ingebed, gegenereerd door inline-fonts.py === */
+/* Niet met de hand aanpassen. Regenereren met:
+   python3 rapport/fonts/inline-fonts.py <rapport.html> */
+/* === EINDE FONTS === */
+</style>
+
+<!-- ===========================================================================
+     HERO
+     Vast recept: eyebrow met klantnaam en periode, h1 met precies één lime
+     <em> voor de kernboodschap, lede van maximaal 62 tekens breed, dan vier
+     KPI's, en onderaan een mono meta-regel met de bron en de meetperiode.
+     Vier KPI's, niet drie of vijf; het grid is daarop gebouwd.
+     De <em> in de h1 is de conclusie, niet een herhaling van de titel.
+     =========================================================================== -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Klantnaam · Rapportsoort · maand jaar</p>
+    <h1>De belangrijkste bevinding in gewone taal.
+      <em>En de consequentie in één zin.</em></h1>
+    <p class="lede">
+      Twee tot vier zinnen die zeggen wat er is onderzocht, op welke data, en wat
+      de uitkomst is. Schrijf voor iemand die de brondata niet heeft gezien.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">28.360</div><div class="l">keer getoond in zoekresultaten<br><span class="mono">afgelopen 28 dagen</span></div></div>
+      <div class="kpi"><div class="v warn">14</div><div class="l">klikken daaruit<br><span class="mono">0,05%</span></div></div>
+      <div class="kpi"><div class="v">41,8</div><div class="l">gemiddelde positie<br><span class="mono">was 54,1</span></div></div>
+      <div class="kpi"><div class="v warn">66%</div><div class="l">van de vraag in een ander register<br><span class="mono">accu, batterij, thuisaccu</span></div></div>
+    </div>
+    <p class="meta">Bron: Google Search Console API (query en pagina in één regel), property https://www.klant.nl/, 8 augustus – 4 september 2026 · concurrentiecijfers uit Semrush, database NL · merkzoekopdrachten apart gehouden</p>
+  </div>
+</div>
+
+<!-- ===========================================================================
+     SECTIE
+     Kop-keten is altijd: .seyebrow, dan h2, dan .sintro. Die drie horen bij
+     elkaar en make_pdf.py houdt ze op één pagina. Begin bij de stand van
+     zaken, niet bij het rapport zelf.
+     =========================================================================== -->
+<section>
+  <div class="wrap">
+    <p class="seyebrow">De stand van zaken</p>
+    <h2>Een kop die iets beweert, geen categorie benoemt</h2>
+    <p class="sintro">
+      Eén alinea die de sectie inleidt en de lezer vertelt waarom dit hier staat.
+      Maximaal 66 tekens breed, dat is met opzet.
+    </p>
+
+    <!-- Conclusieblok. Drie varianten: standaard indigo rand,
+         .lime voor een positieve uitkomst, .alert voor een probleem. -->
+    <div class="lead-card">
+      <p><strong>De conclusie vet, dan de onderbouwing.</strong> Gebruik dit blok voor
+      wat de lezer moet onthouden. Lange blokken mogen over een paginagrens breken,
+      dat is bewust zo ingesteld.</p>
+      <p>Een tweede alinea kan erbij, met de nuance of de kanttekening die
+      constructief is. Twijfel zaaien zonder opbrengst hoort er niet in.</p>
+    </div>
+
+    <!-- Kaartjes: drie op een rij, of .two voor twee. Korte tekst, want een
+         kaartje mag nooit over twee pagina's breken. -->
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Korte kop</h3>
+        <p>Twee tot vier regels. Wordt het langer, gebruik dan een lead-card.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Korte kop</h3>
+        <p>Twee tot vier regels. Wordt het langer, gebruik dan een lead-card.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Korte kop</h3>
+        <p>Twee tot vier regels. Wordt het langer, gebruik dan een lead-card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================================
+     STAAFDIAGRAM
+     Handgemaakt met divs, geen library. Breedte in procenten in de style van
+     .bar. Twee kleuren: .bar voor de hoofdreeks, .bar.q voor de tweede.
+     Zet altijd een .axis-regel eronder die de eenheid benoemt.
+     =========================================================================== -->
+<section>
+  <div class="wrap">
+    <p class="seyebrow">Waar de vraag zit</p>
+    <h2>Verdeling per register</h2>
+    <p class="sintro">Wat de staven tonen en op welke eenheid ze staan.</p>
+
+    <div class="charts">
+      <div class="chartbox">
+        <p class="ctitle">Vertoningen per register</p>
+        <div class="brow"><div class="cat">batterij</div><div class="track"><div class="bar" style="width:100%"></div><div class="val">8.006</div></div></div>
+        <div class="brow"><div class="cat">accu</div><div class="track"><div class="bar" style="width:98%"></div><div class="val">7.865</div></div></div>
+        <div class="brow"><div class="cat">thuisbatterij</div><div class="track"><div class="bar" style="width:95%"></div><div class="val">7.587</div></div></div>
+        <div class="brow"><div class="cat">thuisaccu</div><div class="track"><div class="bar" style="width:36%"></div><div class="val">2.871</div></div></div>
+        <p class="axis">vertoningen, 8 aug – 4 sep 2026</p>
+      </div>
+      <div class="chartbox">
+        <p class="ctitle">Positie, nu tegen vorige periode</p>
+        <div class="brow"><div class="cat">accu</div><div class="track"><div class="bar q" style="width:62%"></div><div class="val">42,4</div></div></div>
+        <div class="brow"><div class="cat">batterij</div><div class="track"><div class="bar q" style="width:67%"></div><div class="val">45,5</div></div></div>
+        <p class="axis">lager is beter</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================================
+     TABEL
+     Altijd in een .tablewrap, anders loopt hij op mobiel buiten de pagina.
+     Cijferkolommen krijgen class="n", dan staan ze rechts uitgelijnd met
+     tabulaire cijfers. URL's in td.u met een <code> erin.
+     Labels met .pill: p-ok (groen), p-weak en p-dup (oranje), p-cann (rood),
+     p-hold (grijs), p-done (groen).
+     =========================================================================== -->
+<section>
+  <div class="wrap">
+    <p class="seyebrow">Per pagina</p>
+    <h2>Wat elke pagina doet</h2>
+    <p class="sintro">Eén regel per pagina, gesorteerd op vertoningen.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pagina</th>
+            <th class="n">Vertoningen</th>
+            <th class="n">Klikken</th>
+            <th class="n">Positie</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="u"><code>/thuisbatterij</code><span class="pos">was 54,07</span></td>
+            <td class="n">28.360</td>
+            <td class="n">14</td>
+            <td class="n">41,83</td>
+            <td><span class="pill p-weak">taal sluit niet aan</span></td>
+          </tr>
+          <tr>
+            <td class="u"><code>/artikel/accu-voor-zonnepanelen</code></td>
+            <td class="n">—</td>
+            <td class="n">—</td>
+            <td class="n">—</td>
+            <td><span class="pill p-done">301 naar de hub</span></td>
+          </tr>
+          <tr>
+            <td class="u"><code>/artikel/batterij-voor-zonnepanelen</code></td>
+            <td class="n">539</td>
+            <td class="n">0</td>
+            <td class="n">46,5</td>
+            <td><span class="pill p-cann">302 naar de homepage</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================================
+     SLOTBAND
+     Navy band met dezelfde opbouw als de hero. Sluit af met .takeaway: één
+     regel met precies één lime <em>. Dat is de zin die de klant onthoudt, dus
+     geen samenvatting maar een keuze of een consequentie.
+     =========================================================================== -->
+<div class="closing">
+  <div class="wrap">
+    <p class="seyebrow">Wat dit betekent</p>
+    <h2>De slotsom in een kop</h2>
+    <p>
+      Twee tot vier zinnen die het rapport samenbrengen. Benoem ook eerlijk wat er
+      <strong>niet</strong> gaat gebeuren en waarom, want dat maakt de rest
+      geloofwaardig.
+    </p>
+    <p class="takeaway">De ene zin die blijft hangen, met <em>het deel dat de klant moet kiezen</em> in lime.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    wolfmeister · Rapportsoort Klantnaam · maand jaar<br>
+    Bron: Google Search Console API en Semrush · meetperiode
+  </div>
+</footer>
